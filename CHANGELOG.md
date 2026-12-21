@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
 ### Fixed
 
 - No more use of IntelliJ Platform API that is deprecated in 2026.3 (scaling, layered icons, disposal check, opening
@@ -53,5 +55,6 @@ First public release.
 - Adaptive, network friendly polling (gzip, compact requests, intervals follow the build's estimated duration); the
   job index is read in the background, so the jobs list stays fluent with thousands of jobs
 
-[Unreleased]: https://github.com/ryoga86/jenkspotter/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/ryoga86/jenkspotter/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/ryoga86/jenkspotter/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/ryoga86/jenkspotter/commits/1.0.0
