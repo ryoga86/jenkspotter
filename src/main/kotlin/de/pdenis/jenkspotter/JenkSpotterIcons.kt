@@ -70,7 +70,7 @@ object JenkSpotterIcons {
             JobType.ORGANIZATION -> AllIcons.Nodes.ModuleGroup
             JobType.FOLDER -> Folder
         }
-        return if (parameterized) com.intellij.ui.LayeredIcon(base, ParamsBadge) else base
+        return if (parameterized) com.intellij.ui.LayeredIcon.layeredIcon(arrayOf(base, ParamsBadge)) else base
     }
 
     /** Next to a job that triggers follow-up jobs, before their number. */
