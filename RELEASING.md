@@ -7,8 +7,8 @@ as for [RepoLeap](https://github.com/ryoga86/repoleap).
 
 | Item          | Value                                                                                                   |
 |---------------|---------------------------------------------------------------------------------------------------------|
-| Name / ID     | `JenkSpotter` / `de.pdenis.jenkspotter` (Marketplace ID: known after the first upload)                  |
-| Version       | `1.0.0` (`gradle.properties` → `pluginVersion`)                                                         |
+| Name / ID     | `JenkSpotter` / `de.pdenis.jenkspotter` (Marketplace ID: `36446`, https://plugins.jetbrains.com/plugin/36446-jenkspotter) |
+| Version       | `1.0.1` (`gradle.properties` → `pluginVersion`)                                                         |
 | Compatibility | since-build 251 (2025.1), no until-build; needs the bundled Git plugin                                  |
 | Vendor        | Peter Denis, mail@pdenis.de (`gradle.properties` → `pluginVendor` + `plugin.xml`)                       |
 | License       | MIT (`LICENSE`), see `NOTICE` for the artwork and the sounds                                            |

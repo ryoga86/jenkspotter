@@ -39,6 +39,8 @@ class JobSearchPopup private constructor(private val project: Project) : JPanel(
     private val list = JBList(model)
     private val alarm = Alarm(Alarm.ThreadToUse.POOLED_THREAD, this)
     private var popup: JBPopup? = null
+    @Volatile
+    private var disposed = false
 
     init {
         border = JBUI.Borders.empty(4)
@@ -93,7 +95,7 @@ class JobSearchPopup private constructor(private val project: Project) : JPanel(
                 model.clear()
                 results.forEach(model::addElement)
                 if (!model.isEmpty) list.selectedIndex = 0
-            }, { Disposer.isDisposed(this) })
+            }, { disposed })
         }, SEARCH_DELAY_MS)
     }
 
@@ -108,7 +110,9 @@ class JobSearchPopup private constructor(private val project: Project) : JPanel(
         }
     }
 
-    override fun dispose() = Unit
+    override fun dispose() {
+        disposed = true
+    }
 
     companion object {
         private const val SEARCH_DELAY_MS = 40
