@@ -13,6 +13,7 @@ import com.intellij.ui.ClickListener
 import com.intellij.ui.JBColor
 import com.intellij.ui.awt.RelativePoint
 import com.intellij.ui.components.JBLabel
+import com.intellij.ui.scale.JBUIScale
 import com.intellij.util.text.DateFormatUtil
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.UIUtil
@@ -136,7 +137,7 @@ class StatusDot(private val color: java.awt.Color, private val filled: Boolean) 
             if (filled) {
                 g2.fillOval(dx, dy, d, d)
             } else {
-                g2.stroke = BasicStroke(JBUI.scale(1.5f))
+                g2.stroke = BasicStroke(JBUIScale.scale(1.5f))
                 g2.drawOval(dx, dy, d - 1, d - 1)
             }
         } finally {
