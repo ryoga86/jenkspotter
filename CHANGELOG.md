@@ -4,7 +4,12 @@
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-24
+### Fixed
+
+- No more use of IntelliJ Platform API that is deprecated in 2026.3 (scaling, layered icons, disposal check, opening
+  the source of a failed test), so the plugin keeps working when that API is removed
+
+## [1.0.0] - 2026-11-25
 
 First public release.
 

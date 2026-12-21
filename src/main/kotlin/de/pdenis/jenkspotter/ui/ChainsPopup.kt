@@ -14,6 +14,7 @@ import com.intellij.ui.ColorUtil
 import com.intellij.ui.JBColor
 import com.intellij.ui.awt.RelativePoint
 import com.intellij.ui.components.JBScrollPane
+import com.intellij.ui.scale.JBUIScale
 import com.intellij.util.ui.HTMLEditorKitBuilder
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.UIUtil
@@ -407,8 +408,8 @@ object ChainsPopup {
                 !model.isOnPath(from) || !model.isOnPath(to) -> MUTED
                 else -> EDGE_COLOR
             }
-            g2.stroke = if (active) BasicStroke(JBUI.scale(1.3f)) else
-                BasicStroke(JBUI.scale(1.3f), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, floatArrayOf(JBUI.scale(4f), JBUI.scale(3f)), 0f)
+            g2.stroke = if (active) BasicStroke(JBUIScale.scale(1.3f)) else
+                BasicStroke(JBUIScale.scale(1.3f), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, floatArrayOf(JBUIScale.scale(4f), JBUIScale.scale(3f)), 0f)
             val size = JBUI.scale(6).toDouble()
             if (vertical) {
                 val x1 = a.centerX; val y1 = a.maxY.toDouble(); val x2 = b.centerX; val y2 = b.minY - JBUI.scale(1)
@@ -436,7 +437,7 @@ object ChainsPopup {
                 !model.isOnPath(node) -> MUTED
                 else -> JBColor.border()
             }
-            g2.stroke = BasicStroke(JBUI.scale(if (current) 1.6f else 1f))
+            g2.stroke = BasicStroke(JBUIScale.scale(if (current) 1.6f else 1f))
             g2.drawRoundRect(r.x, r.y, r.width - 1, r.height - 1, arc, arc)
             g2.font = UIUtil.getLabelFont().let { if (current) it.deriveFont(java.awt.Font.BOLD) else it }
             val fm = g2.fontMetrics
@@ -450,7 +451,7 @@ object ChainsPopup {
             g2.drawString(text, tx, ty)
             if (node.disabled) {
                 val y = ty - fm.ascent / 3
-                g2.stroke = BasicStroke(JBUI.scale(1f))
+                g2.stroke = BasicStroke(JBUIScale.scale(1f))
                 g2.drawLine(tx, y, tx + fm.stringWidth(text), y)
             }
         }
