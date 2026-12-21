@@ -12,12 +12,9 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState
 import com.intellij.openapi.fileChooser.FileChooserFactory
 import com.intellij.openapi.fileChooser.FileSaverDescriptor
-import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.text.StringUtil
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.psi.search.FilenameIndex
-import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.ui.ColoredListCellRenderer
 import com.intellij.ui.DoubleClickListener
 import com.intellij.ui.JBColor
@@ -416,25 +413,16 @@ class BuildDetailsPanel(private val project: Project) : JPanel(BorderLayout()), 
      * with the project's own test setup.
      */
     private fun navigateToTest(test: FailedTest, run: Boolean) {
-        val scope = GlobalSearchScope.projectScope(project)
-        val simple = test.simpleClassName.substringBefore('$')
-        val candidates = listOf("java", "kt", "groovy", "scala", "cs", "ts", "js", "php", "rb").map { "$simple.$it" } +
-            listOf(test.className.substringBeforeLast('.').substringAfterLast('.') + ".py", test.className.substringAfterLast('.') + ".py")
-        val method = test.name.substringBefore('(').substringBefore('[').trim()
         // Looking the file up and reading it happens off the UI thread, and waits while the IDE is indexing.
         com.intellij.openapi.application.ReadAction.nonBlocking<Pair<VirtualFile, Int>?> {
-            val file = candidates.asSequence().flatMap { FilenameIndex.getVirtualFilesByName(it, scope).asSequence() }.firstOrNull()
-                ?: return@nonBlocking null
-            val text = String(file.contentsToByteArray(), file.charset)
-            file to (Regex("\\b${Regex.escape(method)}\\b").find(text)?.range?.first ?: 0)
+            TestNavigation.find(project, test)
         }.inSmartMode(project).expireWith(this).finishOnUiThread(ModalityState.defaultModalityState()) { found ->
             if (found == null) {
                 BuildActions.notify(project, JenkSpotterBundle.message("details.test.notFound", test.className), NotificationType.WARNING)
                 return@finishOnUiThread
             }
-            val editor = com.intellij.openapi.fileEditor.FileEditorManager.getInstance(project)
-                .openTextEditor(OpenFileDescriptor(project, found.first, found.second), true) ?: return@finishOnUiThread
-            if (run) {
+            val editor = TestNavigation.open(project, found.first, found.second)
+            if (run && editor != null) {
                 val action = ActionManager.getInstance().getAction("RunClass") ?: return@finishOnUiThread
                 ActionManager.getInstance().tryToExecute(action, null, editor.contentComponent, ActionPlaces.EDITOR_POPUP, true)
             }
